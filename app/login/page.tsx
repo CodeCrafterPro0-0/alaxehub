@@ -23,6 +23,11 @@ export default function LoginPage() {
       data: { user },
     } = await supabase.auth.getUser();
 
+    if (!user) {
+      alert("User not found.");
+      return;
+    }
+
     const { data: profile } = await supabase
                                             .from("profiles")
                                             .select("username")
